@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.13)
+project(evideo_core LANGUAGES CXX)
+
+add_library(evideo_core SHARED src/video_core.cpp)
+target_include_directories(evideo_core PUBLIC include)
+target_compile_features(evideo_core PUBLIC cxx_std_17)
+set_target_properties(evideo_core PROPERTIES CXX_VISIBILITY_PRESET hidden)
+
+option(EVIDEO_BUILD_TESTS "Build native video core tests" OFF)
+if(EVIDEO_BUILD_TESTS AND NOT ANDROID)
+  enable_testing()
+  add_executable(evideo_core_test test/video_core_test.cpp)
+  target_link_libraries(evideo_core_test PRIVATE evideo_core)
+  add_test(NAME evideo_core_test COMMAND evideo_core_test)
+endif()

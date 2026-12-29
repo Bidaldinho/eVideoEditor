@@ -1,0 +1,37 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Linux
+*.o
+*.a
+*.so
+*.dylib
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python (if applicable)
+__pycache__/
+*.py[cod]
+venv/
+externalEnv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
